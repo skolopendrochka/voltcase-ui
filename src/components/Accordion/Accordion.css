@@ -1,0 +1,72 @@
+.vc-acc {
+  border: 1px solid var(--vc-line);
+  border-radius: calc(var(--vc-radius) + 4px);
+  background: var(--vc-surface);
+  overflow: hidden;
+}
+
+.vc-acc__item + .vc-acc__item {
+  border-top: 1px solid var(--vc-line);
+}
+
+.vc-acc__heading {
+  margin: 0;
+  font: inherit;
+}
+
+.vc-acc__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: var(--vc-control-h);
+  padding: 14px 18px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+}
+
+.vc-acc__trigger:focus-visible {
+  outline: 2px solid var(--vc-accent-2);
+  outline-offset: -2px;
+}
+
+.vc-acc__chevron {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 auto;
+  border-right: 2px solid var(--vc-accent);
+  border-bottom: 2px solid var(--vc-accent);
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.vc-acc__item.is-open .vc-acc__chevron {
+  transform: rotate(225deg);
+}
+
+.vc-acc__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s ease;
+}
+
+.vc-acc__item.is-open .vc-acc__panel {
+  grid-template-rows: 1fr;
+}
+
+.vc-acc__panel-inner {
+  overflow: hidden;
+}
+
+.vc-acc__panel-inner p {
+  margin: 0;
+  padding: 0 18px 16px;
+  color: var(--vc-muted);
+  line-height: 1.55;
+}

@@ -1,0 +1,56 @@
+.vc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.vc-field label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.vc-field input {
+  width: 100%;
+  height: var(--vc-control-h);
+  padding: 0 14px;
+  border: 1px solid var(--vc-line);
+  border-radius: var(--vc-radius);
+  background: var(--vc-surface);
+  color: var(--vc-text);
+  font: inherit;
+  font-size: 15px;
+}
+
+.vc-field input::placeholder {
+  color: var(--vc-muted);
+}
+
+.vc-field input:focus-visible {
+  outline: 2px solid var(--vc-accent-2);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+.vc-field input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.vc-field__hint,
+.vc-field__error {
+  margin: 0;
+  font-size: 13px;
+}
+
+.vc-field__hint {
+  color: var(--vc-muted);
+}
+
+.vc-field__error {
+  color: var(--vc-danger);
+}
+
+.vc-field--error input {
+  border-color: var(--vc-danger);
+}

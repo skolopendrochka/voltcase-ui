@@ -1,0 +1,86 @@
+.vc-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--vc-line);
+  border-radius: 24px;
+  background: var(--vc-surface);
+  box-shadow: inset 3px 0 0 var(--rarity), var(--vc-shadow);
+  transition: transform 0.18s ease;
+}
+
+.vc-card:hover {
+  transform: translateY(-3px);
+}
+
+.vc-card.is-highlighted {
+  outline: 2px solid var(--vc-accent);
+  outline-offset: 2px;
+}
+
+.vc-card__art {
+  position: relative;
+  background: var(--vc-bg-soft);
+}
+
+.vc-card__art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.vc-card__badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--vc-accent);
+  color: var(--vc-accent-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.vc-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px 18px;
+}
+
+.vc-card__rarity {
+  margin: 0;
+  color: var(--rarity);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.vc-card h3 {
+  margin: 0;
+  font-family: var(--vc-display);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.vc-card__subtitle {
+  margin: 0;
+  color: var(--vc-muted);
+  line-height: 1.45;
+}
+
+.vc-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.vc-card__foot strong {
+  font-family: var(--vc-display);
+  font-size: 16px;
+  font-weight: 500;
+}

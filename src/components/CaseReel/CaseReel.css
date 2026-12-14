@@ -1,0 +1,110 @@
+.vc-reel,
+.vc-reel__frame {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.vc-reel__frame {
+  position: relative;
+  overflow: hidden;
+  min-height: 154px;
+  border: 1px solid var(--vc-line);
+  border-radius: 22px;
+  background: var(--vc-bg-soft);
+}
+
+.vc-reel__fade,
+.vc-reel__marker {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.vc-reel__fade {
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    var(--vc-bg-soft) 0%,
+    transparent 14%,
+    transparent 86%,
+    var(--vc-bg-soft) 100%
+  );
+}
+
+.vc-reel__marker {
+  top: 10px;
+  bottom: 10px;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: var(--vc-accent);
+  box-shadow: 0 0 18px var(--vc-accent);
+}
+
+.vc-reel__marker::before,
+.vc-reel__marker::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-right: 7px solid transparent;
+  border-left: 7px solid transparent;
+}
+
+.vc-reel__marker::before {
+  top: -1px;
+  border-top: 8px solid var(--vc-accent);
+}
+
+.vc-reel__marker::after {
+  bottom: -1px;
+  border-bottom: 8px solid var(--vc-accent);
+}
+
+.vc-reel__track {
+  display: flex;
+  gap: 10px;
+  width: max-content;
+  padding: 18px 0;
+}
+
+.vc-reel__track.is-animated {
+  transition: transform var(--vc-reel-duration, 4800ms) cubic-bezier(0.08, 0.72, 0.05, 1);
+}
+
+.vc-reel__item {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  width: 148px;
+  height: 118px;
+  padding: 12px;
+  border: 1px solid var(--vc-line);
+  border-bottom: 3px solid var(--rarity);
+  border-radius: 16px;
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--rarity) 28%, transparent), transparent 55%),
+    var(--vc-surface);
+}
+
+.vc-reel__item span {
+  color: var(--rarity);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.vc-reel__item strong {
+  font-family: var(--vc-display);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vc-reel__track.is-animated {
+    transition: none;
+  }
+}

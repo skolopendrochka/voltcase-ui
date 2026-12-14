@@ -1,0 +1,75 @@
+.vc-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--vc-control-h);
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: var(--vc-radius);
+  background: transparent;
+  color: var(--vc-text);
+  font-family: var(--vc-display);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.vc-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.vc-button:focus-visible {
+  outline: 2px solid var(--vc-accent-2);
+  outline-offset: 2px;
+}
+
+.vc-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.vc-button--sm {
+  height: calc(var(--vc-control-h) - 8px);
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+.vc-button--lg {
+  height: calc(var(--vc-control-h) + 8px);
+  padding: 0 24px;
+  font-size: 16px;
+}
+
+.vc-button--primary {
+  background: linear-gradient(180deg, #ffd56a 0%, var(--vc-accent) 100%);
+  color: var(--vc-accent-ink);
+}
+
+.vc-button--secondary {
+  background: var(--vc-surface);
+  border-color: var(--vc-line);
+  color: var(--vc-text);
+}
+
+.vc-button--ghost {
+  background: transparent;
+  color: var(--vc-text);
+}
+
+.vc-button--ghost:hover:not(:disabled) {
+  background: var(--vc-surface);
+}
+
+.vc-button--danger {
+  background: var(--vc-danger);
+  color: #fff8f8;
+}
+
+.vc-button.is-full {
+  width: 100%;
+}
