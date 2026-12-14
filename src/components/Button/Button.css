@@ -46,7 +46,7 @@
 }
 
 .vc-button--primary {
-  background: linear-gradient(180deg, #ffd56a 0%, var(--vc-accent) 100%);
+  background: linear-gradient(180deg, #ffb067 0%, var(--vc-accent) 100%);
   color: var(--vc-accent-ink);
 }
 

@@ -5,10 +5,10 @@
   --vc-bg-soft: #10141d;
   --vc-surface: #161b27;
   --vc-surface-2: #222a3b;
-  --vc-line: rgba(255, 214, 140, 0.16);
+  --vc-line: rgba(255, 122, 26, 0.2);
   --vc-text: #f5f7fb;
   --vc-muted: #9aa3b5;
-  --vc-accent: #ffc857;
+  --vc-accent: #ff7a1a;
   --vc-accent-ink: #1a1203;
   --vc-accent-2: #5dffe0;
   --vc-danger: #ff5d73;
@@ -30,7 +30,7 @@
   --vc-line: rgba(48, 32, 8, 0.14);
   --vc-text: #1b1a17;
   --vc-muted: #5e584e;
-  --vc-accent: #e39b12;
+  --vc-accent: #ef6a12;
   --vc-accent-ink: #1b1406;
   --vc-accent-2: #0f8f78;
   --vc-danger: #d7263d;
@@ -52,7 +52,7 @@
 .vc-rarity-uncommon { --rarity: #5b9dff; }
 .vc-rarity-rare { --rarity: #8b6cff; }
 .vc-rarity-epic { --rarity: #ff4fa3; }
-.vc-rarity-legendary { --rarity: #ffc857; }
+.vc-rarity-legendary { --rarity: #ff7a1a; }
 
 .vc-theme *,
 .vc-theme *::before,

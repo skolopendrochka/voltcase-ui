@@ -50,7 +50,7 @@ export function CaseCard({
           <rect x="36" y="34" width="248" height="118" rx="18" fill={`url(#${gradientId})`} />
           <rect x="36" y="78" width="248" height="16" fill="rgba(0,0,0,0.28)" />
           <rect x="142" y="68" width="36" height="36" rx="8" fill="#140f0a" />
-          <circle cx="160" cy="86" r="5" fill="#ffc857" />
+          <circle cx="160" cy="86" r="5" fill="#ff7a1a" />
           <path d="M70 52h48M70 64h28" stroke="rgba(255,255,255,0.55)" strokeWidth="4" strokeLinecap="round" />
         </svg>
         {badge ? <span className="vc-card__badge">{badge}</span> : null}

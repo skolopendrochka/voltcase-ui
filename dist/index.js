@@ -235,7 +235,7 @@ function g({ title: n, subtitle: i, price: a, rarity: c = "rare", badge: l, acti
 						cx: "160",
 						cy: "86",
 						r: "5",
-						fill: "#ffc857"
+						fill: "#ff7a1a"
 					}),
 					/* @__PURE__ */ e("path", {
 						d: "M70 52h48M70 64h28",
