@@ -1,0 +1,169 @@
+{
+  "components": {
+    "составные-casecard": {
+      "id": "составные-casecard",
+      "name": "CaseCard",
+      "path": "./src/components/CaseCard/CaseCard.stories.tsx",
+      "import": "import { CaseCard } from 'voltcase-ui';",
+      "stories": {
+        "составные-casecard--playground": {
+          "id": "составные-casecard--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => (\n  <CaseCard\n    title=\"Ионный контракт\"\n    subtitle=\"Ночной набор с синими и фиолетовыми предметами.\"\n    price=\"240 кредитов\"\n    rarity=\"rare\"\n    badge=\"Хит\"\n    actionLabel=\"Крутить\"\n    highlighted={false}\n    actionDisabled={false}\n  />\n);",
+          "template": [
+            "const Playground = () => (\n  <CaseCard",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Ионный контракт\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "subtitle",
+              "text": "\n    subtitle=\"Ночной набор с синими и фиолетовыми предметами.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "price",
+              "text": "\n    price=\"240 кредитов\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "rarity",
+              "text": "\n    rarity=\"rare\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "badge",
+              "text": "\n    badge=\"Хит\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actionLabel",
+              "text": "\n    actionLabel=\"Крутить\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "highlighted",
+              "text": "\n    highlighted={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actionDisabled",
+              "text": "\n    actionDisabled={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "subtitle",
+                "price",
+                "rarity",
+                "badge",
+                "actionLabel",
+                "highlighted",
+                "actionDisabled"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "составные-casecard--rarities": {
+          "id": "составные-casecard--rarities",
+          "name": "Rarities",
+          "snippet": "const Rarities = () => (\n  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 16 }}>\n    <CaseCard title=\"Серый запас\" price=\"80 кредитов\" rarity=\"common\" actionLabel=\"Открыть\" />\n    <CaseCard title=\"Полярный архив\" price=\"480 кредитов\" rarity=\"epic\" badge=\"Новый\" actionLabel=\"Открыть\" />\n    <CaseCard title=\"Золотой протокол\" price=\"960 кредитов\" rarity=\"legendary\" highlighted actionLabel=\"Открыть\" />\n  </div>\n);",
+          "template": [
+            "const Rarities = () => (\n  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 16 }}>\n    <CaseCard title=\"Серый запас\" price=\"80 кредитов\" rarity=\"common\" actionLabel=\"Открыть\" />\n    <CaseCard title=\"Полярный архив\" price=\"480 кредитов\" rarity=\"epic\" badge=\"Новый\" actionLabel=\"Открыть\" />\n    <CaseCard title=\"Золотой протокол\" price=\"960 кредитов\" rarity=\"legendary\" highlighted actionLabel=\"Открыть\" />\n  </div>\n);"
+          ]
+        },
+        "составные-casecard--without-action": {
+          "id": "составные-casecard--without-action",
+          "name": "Without Action",
+          "snippet": "const WithoutAction = () => (\n  <CaseCard\n    title=\"Ионный контракт\"\n    subtitle=\"Ночной набор с синими и фиолетовыми предметами.\"\n    price=\"240 кредитов\"\n    rarity=\"rare\"\n    badge=\"\"\n    actionLabel=\"\"\n    highlighted={false}\n    actionDisabled={false}\n  />\n);",
+          "template": [
+            "const WithoutAction = () => (\n  <CaseCard",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Ионный контракт\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "subtitle",
+              "text": "\n    subtitle=\"Ночной набор с синими и фиолетовыми предметами.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "price",
+              "text": "\n    price=\"240 кредитов\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "rarity",
+              "text": "\n    rarity=\"rare\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "badge",
+              "text": "\n    badge=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actionLabel",
+              "text": "\n    actionLabel=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "highlighted",
+              "text": "\n    highlighted={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actionDisabled",
+              "text": "\n    actionDisabled={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "subtitle",
+                "price",
+                "rarity",
+                "badge",
+                "actionLabel",
+                "highlighted",
+                "actionDisabled"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

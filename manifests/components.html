@@ -1,0 +1,2090 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Components Manifest</title>
+  <style>
+      :root {
+          --bg: #0b0c10;
+          --panel: #121318;
+          --muted: #9aa0a6;
+          --fg: #e8eaed;
+          --ok: #22c55e;
+          --info: #1e88e5;
+          --err: #c62828;
+          --ok-bg: #0c1a13;
+          --info-bg: #0c1624;
+          --err-bg: #1a0e0e;
+          --chip: #1f2330;
+          --border: #2b2f3a;
+          --link: #8ab4f8;
+          --active-ring: 1px; /* 1px active ring for pills and toggles */
+      }
+
+      * {
+          box-sizing: border-box;
+      }
+
+      html,
+      body {
+          margin: 0;
+          background: var(--bg);
+          color: var(--fg);
+          font: 14px/1.5 system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Ubuntu,
+          Cantarell,
+          'Helvetica Neue',
+          Arial,
+          'Noto Sans';
+      }
+
+      .wrap {
+          max-width: 1100px;
+          margin: 0 auto;
+          padding: 16px 20px;
+      }
+
+      header {
+          position: sticky;
+          top: 0;
+          backdrop-filter: blur(6px);
+          background: color-mix(in srgb, var(--bg) 84%, transparent);
+          border-bottom: 1px solid var(--border);
+          z-index: 10;
+      }
+
+      h1 {
+          font-size: 20px;
+          margin: 0 0 6px;
+      }
+
+      .summary {
+          display: flex;
+          gap: 12px;
+          flex-wrap: wrap;
+          align-items: center;
+      }
+
+      /* Top filter pills */
+      .filter-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 6px 12px;
+          border: 1px solid var(--border);
+          border-radius: 999px;
+          background: var(--panel);
+          text-decoration: none;
+          cursor: pointer;
+          user-select: none;
+          color: var(--fg);
+      }
+
+      .filter-pill.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: color-mix(in srgb, var(--ok) 18%, #000);
+      }
+
+      .filter-pill.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+      }
+
+      .filter-pill.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+      }
+
+      .filter-pill.all {
+          color: #d7dbe0;
+          border-color: var(--border);
+          background: var(--panel);
+      }
+
+      .filter-pill[aria-disabled='true'] {
+          cursor: default;
+          text-decoration: none;
+      }
+
+      .filter-pill:focus,
+      .filter-pill:active {
+          outline: none;
+          box-shadow: none;
+      }
+
+      /* Selected top pill ring via :target */
+      #filter-all:target ~ header .filter-pill[data-k='all'],
+      #filter-errors:target ~ header .filter-pill[data-k='errors'],
+      #filter-infos:target ~ header .filter-pill[data-k='infos'],
+      #filter-story-errors:target ~ header .filter-pill[data-k='story-errors'],
+      #filter-story-warnings:target ~ header .filter-pill[data-k='story-warnings'],
+      #filter-no-api:target ~ header .filter-pill[data-k='no-api'],
+      #filter-doc-errors:target ~ header .filter-pill[data-k='docs'],
+      #filter-docs:target ~ header .filter-pill[data-k='docs'] {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Hidden targets for filtering */
+      #filter-all,
+      #filter-errors,
+      #filter-infos,
+      #filter-story-errors,
+      #filter-story-warnings,
+      #filter-no-api,
+      #filter-doc-errors,
+      #filter-docs {
+          display: none;
+      }
+
+      main {
+          padding: 36px 0 40px;
+      }
+
+      .grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 18px;
+      }
+
+      /* one card per row */
+
+      .card {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          padding: 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          /* Keep a deep-linked card clear of the sticky header when scrolled into view */
+          scroll-margin-top: 110px;
+      }
+
+      /* Highlight the card deep-linked via components.html#<manifest-id> */
+      .card:target {
+          box-shadow: 0 0 0 2px var(--info);
+          border-color: var(--info);
+      }
+
+      .head {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+      }
+
+      .title {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+      }
+
+      .title h2 {
+          font-size: 16px;
+          margin: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .meta {
+          font-size: 12px;
+          color: var(--muted);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .kv {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+      }
+
+      .chip {
+          font-size: 12px;
+          padding: 4px 8px;
+          border-radius: 999px;
+          background: var(--chip);
+          border: 1px solid var(--border);
+      }
+
+      .hint {
+          color: var(--muted);
+          font-size: 12px;
+      }
+
+      .badges {
+          display: flex;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      /* Per-card badges: labels become toggles when clickable */
+      .badge {
+          font-size: 12px;
+          padding: 3px 8px;
+          border-radius: 999px;
+          border: 1px solid var(--border);
+          background: var(--chip);
+          color: #d7dbe0;
+      }
+
+      .badge.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+      }
+
+      .badge.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+      }
+
+      .badge.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .snippet-warning {
+          margin-top: 8px;
+          padding: 8px 10px;
+          border-radius: 8px;
+          border: 1px solid color-mix(in srgb, var(--info) 45%, var(--border));
+          background: var(--info-bg);
+          color: #b3d9ff;
+          font-size: 12px;
+      }
+
+      .as-toggle {
+          cursor: pointer;
+      }
+
+      /* 1px ring on active toggle */
+      .tg-err:checked + label.as-toggle,
+      .tg-info:checked + label.as-toggle,
+      .tg-stories:checked + label.as-toggle,
+      .tg-docs:checked + label.as-toggle,
+      .tg-subcomponents:checked + label.as-toggle,
+      .tg-content:checked + label.as-toggle,
+      .tg-props:checked + label.as-toggle {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Panels: hidden by default, shown when respective toggle checked */
+      .panels {
+          display: grid;
+          gap: 10px;
+      }
+
+      .panel {
+          display: none;
+      }
+
+      .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+
+      .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-props:checked ~ .panels .panel-props {
+          display: grid;
+      }
+
+      /* Colored notes for API error + info */
+      .note {
+          padding: 12px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+      }
+
+      .note.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+          color: #ffd1d4;
+      }
+
+      .note.info {
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+          color: #d6e8ff;
+      }
+
+      .note.ok {
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: var(--ok-bg);
+          color: var(--fg);
+      }
+
+      .note-title {
+          font-weight: 600;
+          margin-bottom: 6px;
+      }
+
+      .note-body {
+          white-space: normal;
+      }
+
+      /* Story error cards */
+      .ex {
+          padding: 10px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          background: #0f131b;
+      }
+
+      .ex.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .row {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      .status-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          display: inline-block;
+      }
+
+      .dot-ok {
+          background: var(--ok);
+      }
+
+      .dot-err {
+          background: var(--err);
+      }
+
+      .ex-name {
+          font-weight: 600;
+      }
+
+      /* Error groups (visible in errors filter) */
+      .error-groups {
+          display: none;
+          margin-bottom: 16px;
+      }
+
+      .group {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          overflow: hidden;
+      }
+
+      .group + .group {
+          margin-top: 12px;
+      }
+
+      .group-header {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 12px 14px;
+          cursor: pointer;
+          border-bottom: 1px solid var(--border);
+      }
+
+      .group-header:hover {
+          background: #141722;
+      }
+
+      .group-title {
+          font-weight: 600;
+          flex: 1;
+      }
+
+      .group-count {
+          font-size: 12px;
+          color: var(--muted);
+      }
+
+      .group-cards {
+          display: none;
+          padding: 12px;
+      }
+
+      .group .card {
+          margin: 12px 0;
+      }
+
+      .group .card:first-child {
+          margin-top: 0;
+      }
+
+      .group .card:last-child {
+          margin-bottom: 0;
+      }
+
+      /* caret rotation */
+      .group-tg:checked + label .caret {
+          transform: rotate(90deg);
+      }
+
+      .caret {
+          transition: transform 0.15s ease;
+      }
+
+      /* toggle body */
+      .group-tg:checked ~ .group-cards {
+          display: block;
+      }
+
+      /* CSS-only filtering of cards via top pills */
+      #filter-errors:target ~ main .card:not(.has-error):not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-infos:target ~ main .card:not(.has-info) {
+          display: none;
+      }
+
+      #filter-story-errors:target ~ main .card:not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-story-warnings:target ~ main .card:not(.has-story-warning) {
+          display: none;
+      }
+
+      #filter-no-api:target ~ main .card:not(.missing-api) {
+          display: none;
+      }
+
+      #filter-doc-errors:target ~ main .card:not(.has-doc-error) {
+          display: none;
+      }
+
+      #filter-docs:target ~ main .card:has(> .tg-docs),
+      #filter-docs:target ~ main .card.is-doc {
+          display: block;
+      }
+
+      #filter-docs:target ~ main .card:not(:has(> .tg-docs)):not(.is-doc) {
+          display: none;
+      }
+
+      #filter-all:target ~ main .card {
+          display: block;
+      }
+
+      /* In errors view, hide standalone component-error cards in the regular grid (they will appear in groups) */
+      #filter-errors:target ~ main .grid .card.has-error {
+          display: none;
+      }
+
+      /* Show grouped section only in errors view */
+      #filter-errors:target ~ main .error-groups {
+          display: block;
+      }
+
+      /* Section titles */
+      .section-title {
+          font-size: 16px;
+          font-weight: 600;
+          color: var(--muted);
+          margin: 24px 0 12px;
+          padding-bottom: 8px;
+          border-bottom: 1px solid var(--border);
+      }
+      .section-title:first-child {
+          margin-top: 0;
+      }
+
+      /* When a toggle is checked, show the corresponding panel */
+      .card > .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+      
+      .card > .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+      }
+      
+      .card > .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+      }
+
+      .card > .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+      }
+
+      .card > .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+      }
+
+      .card > .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+      }
+
+      /* Add vertical spacing around panels only when any panel is visible */
+      .card > .tg-err:checked ~ .panels,
+      .card > .tg-info:checked ~ .panels,
+      .card > .tg-stories:checked ~ .panels,
+      .card > .tg-docs:checked ~ .panels,
+      .card > .tg-subcomponents:checked ~ .panels,
+      .card > .tg-content:checked ~ .panels,
+      .card > .tg-props:checked ~ .panels {
+          margin: 10px 0;
+      }
+
+      /* Optional: a subtle 1px ring on the active badge, using :has() if available */
+      @supports selector(.card:has(.tg-err:checked)) {
+          .card:has(.tg-err:checked) label[for$='-err'],
+          .card:has(.tg-info:checked) label[for$='-info'],
+          .card:has(.tg-stories:checked) label[for$='-stories'],
+          .card:has(.tg-docs:checked) label[for$='-docs'],
+          .card:has(.tg-subcomponents:checked) label[for$='-subcomponents'],
+          .card:has(.tg-content:checked) label[for$='-content'],
+          .card:has(.tg-props:checked) label[for$='-props'] {
+              box-shadow: 0 0 0 1px currentColor;
+              border-color: currentColor;
+          }
+      }
+
+      /* Wrap long lines in code blocks at ~120 characters */
+      pre, code {
+          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+      pre {
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+          word-break: break-word;
+          overflow-x: auto; /* fallback for extremely long tokens */
+          margin: 8px 0 0;
+      }
+      pre > code {
+          display: block;
+          white-space: inherit;
+          overflow-wrap: inherit;
+          word-break: inherit;
+          inline-size: min(100%, 120ch);
+      }
+
+      /* MDX content container for docs */
+      .mdx-content {
+          background: #0f131b;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          padding: 12px;
+          max-height: 400px;
+          overflow-y: auto;
+          margin-top: 8px;
+      }
+  </style>
+</head>
+<body>
+<!-- Hidden targets for the top-level filters -->
+<span id="filter-all"></span>
+<span id="filter-errors"></span>
+<span id="filter-infos"></span>
+<span id="filter-story-errors"></span>
+<span id="filter-story-warnings"></span>
+<span id="filter-no-api"></span>
+<span id="filter-doc-errors"></span>
+<span id="filter-docs"></span>
+<header>
+  <div class="wrap">
+    <h1>Manifest Debugger</h1>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">1/8 API error</a><a class="filter-pill info" data-k="infos" href="#filter-infos">8/8 infos</a><span class="filter-pill ok" aria-disabled="true">23 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">1/23 incomplete snippets</a></div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="note ok" style="margin-bottom: 16px;">
+              Using <code>react-component-meta</code>. Generation took <strong>0.0s</strong>.
+            </div>
+    <h2 class="section-title">Components</h2>
+    <div class="grid" role="list">
+      
+<article
+  id="обзор-библиотека"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Библиотека">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Библиотека</h2>
+      <div class="badges">
+        <label for="c-0--err" class="badge err as-toggle">API error</label>
+        <label for="c-0--info" class="badge info as-toggle">1 info</label>
+        <label for="c-0--stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/Welcome.stories.tsx">обзор-библиотека · ./src/Welcome.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-0--err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-0--info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-0--stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+
+./src/Welcome.stories.tsx:
+import preview from &#39;../.storybook/preview&#39;
+import { Button } from &#39;./components/Button/Button&#39;
+import { CaseCard } from &#39;./components/CaseCard/CaseCard&#39;
+
+const meta = preview.meta({
+  title: &#39;Обзор/Библиотека&#39;,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          &#39;VOLTCASE UI — учебный набор компонентов для лендинга открытия кейсов. В панели инструментов переключаются цветовая схема и плотность.&#39;,
+      },
+    },
+  },
+})
+
+export const Page = meta.story({
+  render: () =&gt; (
+    &lt;div style={{ display: &#39;grid&#39;, gap: 24, maxWidth: 880 }}&gt;
+      &lt;div&gt;
+        &lt;p style={{ margin: 0, color: &#39;var(--vc-accent)&#39;, letterSpacing: &#39;0.14em&#39;, fontSize: 13, fontWeight: 700 }}&gt;
+          VOLTCASE UI
+        &lt;/p&gt;
+        &lt;h1 style={{ fontFamily: &#39;var(--vc-display)&#39;, letterSpacing: &#39;-0.04em&#39;, margin: &#39;8px 0&#39; }}&gt;
+          Компоненты для спина кейсов
+        &lt;/h1&gt;
+        &lt;p style={{ color: &#39;var(--vc-muted)&#39;, maxWidth: 620, lineHeight: 1.5 }}&gt;
+          Семь компонентов трёх типов: простые контролы, сложные блоки и составные карточки.
+          Тема и размер задаются классами &lt;code&gt;.vc-theme&lt;/code&gt; и атрибутом &lt;code&gt;data-density&lt;/code&gt;.
+        &lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div style={{ display: &#39;flex&#39;, gap: 12, flexWrap: &#39;wrap&#39; }}&gt;
+        &lt;Button&gt;Крутить&lt;/Button&gt;
+        &lt;Button variant=&quot;secondary&quot;&gt;Каталог&lt;/Button&gt;
+        &lt;Button variant=&quot;ghost&quot;&gt;Как это работает&lt;/Button&gt;
+      &lt;/div&gt;
+      &lt;CaseCard
+        title=&quot;Ионный контракт&quot;
+        subtitle=&quot;Учебный кейс с вымышленными предметами.&quot;
+        price=&quot;240 кредитов&quot;
+        rarity=&quot;rare&quot;
+        badge=&quot;Демо&quot;
+        actionLabel=&quot;Открыть&quot;
+      /&gt;
+    &lt;/div&gt;
+  ),
+})
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button, CaseCard } from 'voltcase-ui';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Page</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Page = () =&gt; (
+  &lt;div style={{ display: &#39;grid&#39;, gap: 24, maxWidth: 880 }}&gt;
+    &lt;div&gt;
+      &lt;p style={{ margin: 0, color: &#39;var(--vc-accent)&#39;, letterSpacing: &#39;0.14em&#39;, fontSize: 13, fontWeight: 700 }}&gt;
+        VOLTCASE UI
+      &lt;/p&gt;
+      &lt;h1 style={{ fontFamily: &#39;var(--vc-display)&#39;, letterSpacing: &#39;-0.04em&#39;, margin: &#39;8px 0&#39; }}&gt;
+        Компоненты для спина кейсов
+      &lt;/h1&gt;
+      &lt;p style={{ color: &#39;var(--vc-muted)&#39;, maxWidth: 620, lineHeight: 1.5 }}&gt;
+        Семь компонентов трёх типов: простые контролы, сложные блоки и составные карточки.
+        Тема и размер задаются классами &lt;code&gt;.vc-theme&lt;/code&gt; и атрибутом &lt;code&gt;data-density&lt;/code&gt;.
+      &lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div style={{ display: &#39;flex&#39;, gap: 12, flexWrap: &#39;wrap&#39; }}&gt;
+      &lt;Button&gt;Крутить&lt;/Button&gt;
+      &lt;Button variant=&quot;secondary&quot;&gt;Каталог&lt;/Button&gt;
+      &lt;Button variant=&quot;ghost&quot;&gt;Как это работает&lt;/Button&gt;
+    &lt;/div&gt;
+    &lt;CaseCard
+      title=&quot;Ионный контракт&quot;
+      subtitle=&quot;Учебный кейс с вымышленными предметами.&quot;
+      price=&quot;240 кредитов&quot;
+      rarity=&quot;rare&quot;
+      badge=&quot;Демо&quot;
+      actionLabel=&quot;Открыть&quot;
+    /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="сложные-accordion"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Accordion">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Accordion</h2>
+      <div class="badges">
+        <label for="c-1-accordion-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-1-accordion-info" class="badge info as-toggle">1 info</label>
+        <label for="c-1-accordion-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Accordion/Accordion.stories.tsx">сложные-accordion · ./src/components/Accordion/Accordion.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-1-accordion-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-1-accordion-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-1-accordion-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">3 prop types</span>
+            </div>
+            <pre><code>Component: src\components\Accordion\Accordion.tsx::Accordion</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Можно открыть несколько пунктов сразу
+ */
+allowMultiple?: boolean = false
+
+/**
+ * Какие пункты открыты при первом рендере
+ */
+defaultOpenIds?: string[] = []
+
+/**
+ * Пункты списка
+ */
+items: AccordionItem[]</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Accordion } from 'voltcase-ui';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Playground = () =&gt; (
+  &lt;Accordion
+    items={[
+      {
+        id: &#39;real&#39;,
+        title: &#39;Это настоящие предметы?&#39;,
+        content: &#39;Нет. Лента и карточки показывают вымышленный дроп. Steam, оплата и инвентарь не подключены.&#39;,
+      },
+      {
+        id: &#39;spin&#39;,
+        title: &#39;Как останавливается лента?&#39;,
+        content: &#39;Компонент получает индекс победителя и доезжает до него. В демо индекс выбирается случайно.&#39;,
+      },
+      {
+        id: &#39;theme&#39;,
+        title: &#39;Можно сменить цвета?&#39;,
+        content: &#39;Да. Тёмная и светлая схемы и плотность контролов переключаются в панели Storybook.&#39;,
+      },
+    ]}
+    allowMultiple={false}
+    defaultOpenIds={[&#39;real&#39;]}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Multiple</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Multiple = () =&gt; (
+  &lt;Accordion
+    items={[
+      {
+        id: &#39;real&#39;,
+        title: &#39;Это настоящие предметы?&#39;,
+        content: &#39;Нет. Лента и карточки показывают вымышленный дроп. Steam, оплата и инвентарь не подключены.&#39;,
+      },
+      {
+        id: &#39;spin&#39;,
+        title: &#39;Как останавливается лента?&#39;,
+        content: &#39;Компонент получает индекс победителя и доезжает до него. В демо индекс выбирается случайно.&#39;,
+      },
+      {
+        id: &#39;theme&#39;,
+        title: &#39;Можно сменить цвета?&#39;,
+        content: &#39;Да. Тёмная и светлая схемы и плотность контролов переключаются в панели Storybook.&#39;,
+      },
+    ]}
+    allowMultiple
+    defaultOpenIds={[&#39;real&#39;, &#39;spin&#39;]}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Closed</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Closed = () =&gt; (
+  &lt;Accordion
+    items={[
+      {
+        id: &#39;real&#39;,
+        title: &#39;Это настоящие предметы?&#39;,
+        content: &#39;Нет. Лента и карточки показывают вымышленный дроп. Steam, оплата и инвентарь не подключены.&#39;,
+      },
+      {
+        id: &#39;spin&#39;,
+        title: &#39;Как останавливается лента?&#39;,
+        content: &#39;Компонент получает индекс победителя и доезжает до него. В демо индекс выбирается случайно.&#39;,
+      },
+      {
+        id: &#39;theme&#39;,
+        title: &#39;Можно сменить цвета?&#39;,
+        content: &#39;Да. Тёмная и светлая схемы и плотность контролов переключаются в панели Storybook.&#39;,
+      },
+    ]}
+    allowMultiple={false}
+    defaultOpenIds={[]}
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="простые-button"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Button">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Button</h2>
+      <div class="badges">
+        <label for="c-2-button-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-2-button-info" class="badge info as-toggle">1 info</label>
+        <label for="c-2-button-stories" class="badge ok as-toggle">4 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Button/Button.stories.tsx">простые-button · ./src/components/Button/Button.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-2-button-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-2-button-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-2-button-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">4 prop types</span>
+            </div>
+            <pre><code>Component: src\components\Button\Button.tsx::Button</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Текст или содержимое кнопки
+ */
+children: ReactNode
+
+/**
+ * Растянуть на ширину родителя
+ */
+fullWidth?: boolean = false
+
+/**
+ * Размер контрола
+ */
+size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; = &#39;md&#39;
+
+/**
+ * Визуальный стиль
+ */
+variant?: &quot;primary&quot; | &quot;secondary&quot; | &quot;ghost&quot; | &quot;danger&quot; = &#39;primary&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button } from 'voltcase-ui';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Playground = () =&gt; (
+  &lt;Button variant=&quot;primary&quot; size=&quot;md&quot; disabled={false} fullWidth={false}&gt;
+    Крутить кейс
+  &lt;/Button&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variants</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Variants = () =&gt; (
+  &lt;div style={{ display: &#39;flex&#39;, gap: 12, flexWrap: &#39;wrap&#39; }}&gt;
+    &lt;Button variant=&quot;primary&quot;&gt;Основная&lt;/Button&gt;
+    &lt;Button variant=&quot;secondary&quot;&gt;Вторичная&lt;/Button&gt;
+    &lt;Button variant=&quot;ghost&quot;&gt;Прозрачная&lt;/Button&gt;
+    &lt;Button variant=&quot;danger&quot;&gt;Опасная&lt;/Button&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sizes</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Sizes = () =&gt; (
+  &lt;div style={{ display: &#39;flex&#39;, gap: 12, alignItems: &#39;center&#39; }}&gt;
+    &lt;Button size=&quot;sm&quot;&gt;Малая&lt;/Button&gt;
+    &lt;Button size=&quot;md&quot;&gt;Средняя&lt;/Button&gt;
+    &lt;Button size=&quot;lg&quot;&gt;Крупная&lt;/Button&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Disabled = () =&gt; (
+  &lt;Button variant=&quot;primary&quot; size=&quot;md&quot; disabled fullWidth={false}&gt;
+    Недоступно
+  &lt;/Button&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="составные-casecard"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="CaseCard">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> CaseCard</h2>
+      <div class="badges">
+        <label for="c-3-casecard-props" class="badge ok as-toggle">9 prop types</label>
+        <label for="c-3-casecard-info" class="badge info as-toggle">1 info</label>
+        <label for="c-3-casecard-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/CaseCard/CaseCard.stories.tsx">составные-casecard · ./src/components/CaseCard/CaseCard.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-3-casecard-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-3-casecard-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-3-casecard-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">9 prop types</span>
+            </div>
+            <pre><code>Component: src\components\CaseCard\CaseCard.tsx::CaseCard</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Заблокировать кнопку
+ */
+actionDisabled?: boolean = false
+
+/**
+ * Текст кнопки. Если не передан, кнопка скрыта
+ */
+actionLabel?: string
+
+/**
+ * Маленькая плашка в углу
+ */
+badge?: string
+
+/**
+ * Выделить карточку как выбранную
+ */
+highlighted?: boolean = false
+
+/**
+ * Нажатие на кнопку карточки
+ */
+onAction?: () =&gt; void
+
+/**
+ * Цена или стоимость в демо-кредитах
+ */
+price: string
+
+/**
+ * Редкость, от неё зависит цвет карточки
+ */
+rarity?: &quot;common&quot; | &quot;uncommon&quot; | &quot;rare&quot; | &quot;epic&quot; | &quot;legendary&quot; = &#39;rare&#39;
+
+/**
+ * Короткое описание
+ */
+subtitle?: string
+
+/**
+ * Название кейса
+ */
+title: string</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { CaseCard } from 'voltcase-ui';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Playground = () =&gt; (
+  &lt;CaseCard
+    title=&quot;Ионный контракт&quot;
+    subtitle=&quot;Ночной набор с синими и фиолетовыми предметами.&quot;
+    price=&quot;240 кредитов&quot;
+    rarity=&quot;rare&quot;
+    badge=&quot;Хит&quot;
+    actionLabel=&quot;Крутить&quot;
+    highlighted={false}
+    actionDisabled={false}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Rarities</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Rarities = () =&gt; (
+  &lt;div style={{ display: &#39;grid&#39;, gridTemplateColumns: &#39;repeat(auto-fit, minmax(240px, 1fr))&#39;, gap: 16 }}&gt;
+    &lt;CaseCard title=&quot;Серый запас&quot; price=&quot;80 кредитов&quot; rarity=&quot;common&quot; actionLabel=&quot;Открыть&quot; /&gt;
+    &lt;CaseCard title=&quot;Полярный архив&quot; price=&quot;480 кредитов&quot; rarity=&quot;epic&quot; badge=&quot;Новый&quot; actionLabel=&quot;Открыть&quot; /&gt;
+    &lt;CaseCard title=&quot;Золотой протокол&quot; price=&quot;960 кредитов&quot; rarity=&quot;legendary&quot; highlighted actionLabel=&quot;Открыть&quot; /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Without Action</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithoutAction = () =&gt; (
+  &lt;CaseCard
+    title=&quot;Ионный контракт&quot;
+    subtitle=&quot;Ночной набор с синими и фиолетовыми предметами.&quot;
+    price=&quot;240 кредитов&quot;
+    rarity=&quot;rare&quot;
+    badge=&quot;&quot;
+    actionLabel=&quot;&quot;
+    highlighted={false}
+    actionDisabled={false}
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="сложные-casereel"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="CaseReel">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> CaseReel</h2>
+      <div class="badges">
+        <label for="c-4-casereel-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-4-casereel-info" class="badge info as-toggle">1 info</label>
+        <label for="c-4-casereel-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/CaseReel/CaseReel.stories.tsx">сложные-casereel · ./src/components/CaseReel/CaseReel.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-4-casereel-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-4-casereel-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-4-casereel-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">5 prop types</span>
+            </div>
+            <pre><code>Component: src\components\CaseReel\CaseReel.tsx::CaseReel</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Длительность анимации в миллисекундах
+ */
+duration?: number = 4800
+
+/**
+ * Предметы, которые едут по ленте
+ */
+items: ReelItem[]
+
+/**
+ * Вызывается, когда лента остановилась
+ */
+onRest?: (item: ReelItem) =&gt; void
+
+/**
+ * Увеличьте значение, чтобы запустить прокрутку
+ */
+spinKey?: number = 0
+
+/**
+ * Индекс предмета, на котором остановится лента
+ */
+winnerIndex?: number = 0</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button, CaseReel } from 'voltcase-ui';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Playground = () =&gt; &lt;ReelDemo
+  items={[
+    { id: &#39;dust&#39;, title: &#39;Пыльный контур&#39;, rarity: &#39;common&#39; as const },
+    { id: &#39;pulse&#39;, title: &#39;Синий импульс&#39;, rarity: &#39;uncommon&#39; as const },
+    { id: &#39;scar&#39;, title: &#39;Фиолетовый шрам&#39;, rarity: &#39;rare&#39; as const },
+    { id: &#39;neon&#39;, title: &#39;Розовый неон&#39;, rarity: &#39;epic&#39; as const },
+    { id: &#39;spark&#39;, title: &#39;Золотая искра&#39;, rarity: &#39;legendary&#39; as const },
+    { id: &#39;ash&#39;, title: &#39;Серый протокол&#39;, rarity: &#39;common&#39; as const },
+    { id: &#39;tide&#39;, title: &#39;Бирюзовый след&#39;, rarity: &#39;uncommon&#39; as const },
+    { id: &#39;flare&#39;, title: &#39;Алый контур&#39;, rarity: &#39;epic&#39; as const },
+  ]}
+  duration={4800}
+  spinKey={0}
+  winnerIndex={2}
+/&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Fast</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Fast = () =&gt; &lt;ReelDemo
+  items={[
+    { id: &#39;dust&#39;, title: &#39;Пыльный контур&#39;, rarity: &#39;common&#39; as const },
+    { id: &#39;pulse&#39;, title: &#39;Синий импульс&#39;, rarity: &#39;uncommon&#39; as const },
+    { id: &#39;scar&#39;, title: &#39;Фиолетовый шрам&#39;, rarity: &#39;rare&#39; as const },
+    { id: &#39;neon&#39;, title: &#39;Розовый неон&#39;, rarity: &#39;epic&#39; as const },
+    { id: &#39;spark&#39;, title: &#39;Золотая искра&#39;, rarity: &#39;legendary&#39; as const },
+    { id: &#39;ash&#39;, title: &#39;Серый протокол&#39;, rarity: &#39;common&#39; as const },
+    { id: &#39;tide&#39;, title: &#39;Бирюзовый след&#39;, rarity: &#39;uncommon&#39; as const },
+    { id: &#39;flare&#39;, title: &#39;Алый контур&#39;, rarity: &#39;epic&#39; as const },
+  ]}
+  duration={1800}
+  spinKey={0}
+  winnerIndex={2}
+/&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="простые-input"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Input">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Input</h2>
+      <div class="badges">
+        <label for="c-5-input-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-5-input-info" class="badge info as-toggle">1 info</label>
+        <label for="c-5-input-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Input/Input.stories.tsx">простые-input · ./src/components/Input/Input.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-5-input-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-5-input-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-5-input-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">3 prop types</span>
+            </div>
+            <pre><code>Component: src\components\Input\Input.tsx::Input</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Текст ошибки. Включает состояние ошибки
+ */
+error?: string
+
+/**
+ * Подсказка под полем
+ */
+hint?: ReactNode
+
+/**
+ * Подпись над полем
+ */
+label?: string</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Input } from 'voltcase-ui';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Playground = () =&gt; (
+  &lt;Input
+    label=&quot;Почта&quot;
+    placeholder=&quot;you@mail.com&quot;
+    hint=&quot;На неё не придёт настоящее письмо: это демо.&quot;
+    error=&quot;&quot;
+    disabled={false}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Error</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithError = () =&gt; (
+  &lt;Input
+    label=&quot;Почта&quot;
+    placeholder=&quot;you@mail.com&quot;
+    hint=&quot;&quot;
+    error=&quot;Введите почту в формате name@mail.com&quot;
+    disabled={false}
+    defaultValue=&quot;не почта&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Disabled = () =&gt; (
+  &lt;Input
+    label=&quot;Почта&quot;
+    placeholder=&quot;you@mail.com&quot;
+    hint=&quot;Поле заблокировано&quot;
+    error=&quot;&quot;
+    disabled
+    defaultValue=&quot;demo@voltcase.local&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="составные-navmenu"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  has-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="NavMenu">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> NavMenu</h2>
+      <div class="badges">
+        <label for="c-6-navmenu-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-6-navmenu-info" class="badge info as-toggle">1 info</label>
+        <label for="c-6-navmenu-stories" class="badge ok as-toggle">3 stories · 1 incomplete</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/NavMenu/NavMenu.stories.tsx">составные-navmenu · ./src/components/NavMenu/NavMenu.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-6-navmenu-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-6-navmenu-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-6-navmenu-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">5 prop types</span>
+            </div>
+            <pre><code>Component: src\components\NavMenu\NavMenu.tsx::NavMenu</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Текст кнопки справа
+ */
+actionLabel?: string
+
+/**
+ * Название бренда
+ */
+brand: string
+
+/**
+ * Куда ведёт клик по бренду
+ */
+homeHref?: string = &#39;#top&#39;
+
+/**
+ * Ссылки меню
+ */
+items: NavItem[]
+
+/**
+ * Нажатие на кнопку справа
+ */
+onAction?: () =&gt; void</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { NavMenu } from 'voltcase-ui';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Playground = () =&gt; (
+  &lt;NavMenu
+    brand=&quot;VOLTCASE&quot;
+    items={[
+      { label: &#39;Крутить&#39;, href: &#39;#spin&#39;, active: true },
+      { label: &#39;Кейсы&#39;, href: &#39;#cases&#39; },
+      { label: &#39;Вопросы&#39;, href: &#39;#faq&#39; },
+      { label: &#39;Доступ&#39;, href: &#39;#access&#39; },
+    ]}
+    actionLabel=&quot;Демо-доступ&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Without Action</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithoutAction = () =&gt; (
+  &lt;NavMenu
+    brand=&quot;VOLTCASE&quot;
+    items={[
+      { label: &#39;Крутить&#39;, href: &#39;#spin&#39;, active: true },
+      { label: &#39;Кейсы&#39;, href: &#39;#cases&#39; },
+      { label: &#39;Вопросы&#39;, href: &#39;#faq&#39; },
+      { label: &#39;Доступ&#39;, href: &#39;#access&#39; },
+    ]}
+    actionLabel=&quot;&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Another Active</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const AnotherActive = () =&gt; (
+  &lt;NavMenu
+    brand=&quot;VOLTCASE&quot;
+    items={items.map((item) =&gt; ({ ...item, active: item.href === &#39;#cases&#39; }))}
+    actionLabel=&quot;Демо-доступ&quot;
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `items` could not be resolved statically.</div>
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="простые-switch"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Switch">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Switch</h2>
+      <div class="badges">
+        <label for="c-7-switch-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-7-switch-info" class="badge info as-toggle">1 info</label>
+        <label for="c-7-switch-stories" class="badge ok as-toggle">4 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Switch/Switch.stories.tsx">простые-switch · ./src/components/Switch/Switch.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-7-switch-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-7-switch-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-7-switch-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">5 prop types</span>
+            </div>
+            <pre><code>Component: src\components\Switch\Switch.tsx::Switch</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Включён ли переключатель
+ */
+checked: boolean
+
+disabled?: boolean = false
+
+/**
+ * Текст ошибки под переключателем
+ */
+error?: string
+
+/**
+ * Текст рядом с переключателем
+ */
+label: string
+
+/**
+ * Сообщает новое значение
+ */
+onChange?: (checked: boolean) =&gt; void</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Switch } from 'voltcase-ui';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Playground = () =&gt; &lt;Controlled
+  label=&quot;Светлая тема&quot;
+  checked={false}
+  disabled={false}
+  error=&quot;&quot;
+/&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">On</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const On = () =&gt; &lt;Controlled
+  label=&quot;Подтверждаю, что это учебное демо&quot;
+  checked
+  disabled={false}
+  error=&quot;&quot;
+/&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Error</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithError = () =&gt; &lt;Controlled
+  label=&quot;Светлая тема&quot;
+  checked={false}
+  disabled={false}
+  error=&quot;Без подтверждения форму не отправить&quot;
+/&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Disabled = () =&gt; (
+  &lt;Switch label=&quot;Светлая тема&quot; checked disabled error=&quot;&quot; /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+    </div>
+    <div class="error-groups" role="region" aria-label="API error groups">
+        <section class="group">
+          <input id="no-component-found-toggle" class="group-tg" type="checkbox" hidden />
+          <label for="no-component-found-toggle" class="group-header">
+            <span class="caret">▸</span>
+            <span class="group-title">No component found</span>
+            <span class="group-count">1</span>
+          </label>
+          <div class="group-cards">
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Библиотека">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Библиотека</h2>
+      <div class="badges">
+        <label for="c-error-0--err" class="badge err as-toggle">API error</label>
+        <label for="c-error-0--info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-0--stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/Welcome.stories.tsx">обзор-библиотека · ./src/Welcome.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-0--err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-0--info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-0--stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+
+./src/Welcome.stories.tsx:
+import preview from &#39;../.storybook/preview&#39;
+import { Button } from &#39;./components/Button/Button&#39;
+import { CaseCard } from &#39;./components/CaseCard/CaseCard&#39;
+
+const meta = preview.meta({
+  title: &#39;Обзор/Библиотека&#39;,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          &#39;VOLTCASE UI — учебный набор компонентов для лендинга открытия кейсов. В панели инструментов переключаются цветовая схема и плотность.&#39;,
+      },
+    },
+  },
+})
+
+export const Page = meta.story({
+  render: () =&gt; (
+    &lt;div style={{ display: &#39;grid&#39;, gap: 24, maxWidth: 880 }}&gt;
+      &lt;div&gt;
+        &lt;p style={{ margin: 0, color: &#39;var(--vc-accent)&#39;, letterSpacing: &#39;0.14em&#39;, fontSize: 13, fontWeight: 700 }}&gt;
+          VOLTCASE UI
+        &lt;/p&gt;
+        &lt;h1 style={{ fontFamily: &#39;var(--vc-display)&#39;, letterSpacing: &#39;-0.04em&#39;, margin: &#39;8px 0&#39; }}&gt;
+          Компоненты для спина кейсов
+        &lt;/h1&gt;
+        &lt;p style={{ color: &#39;var(--vc-muted)&#39;, maxWidth: 620, lineHeight: 1.5 }}&gt;
+          Семь компонентов трёх типов: простые контролы, сложные блоки и составные карточки.
+          Тема и размер задаются классами &lt;code&gt;.vc-theme&lt;/code&gt; и атрибутом &lt;code&gt;data-density&lt;/code&gt;.
+        &lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div style={{ display: &#39;flex&#39;, gap: 12, flexWrap: &#39;wrap&#39; }}&gt;
+        &lt;Button&gt;Крутить&lt;/Button&gt;
+        &lt;Button variant=&quot;secondary&quot;&gt;Каталог&lt;/Button&gt;
+        &lt;Button variant=&quot;ghost&quot;&gt;Как это работает&lt;/Button&gt;
+      &lt;/div&gt;
+      &lt;CaseCard
+        title=&quot;Ионный контракт&quot;
+        subtitle=&quot;Учебный кейс с вымышленными предметами.&quot;
+        price=&quot;240 кредитов&quot;
+        rarity=&quot;rare&quot;
+        badge=&quot;Демо&quot;
+        actionLabel=&quot;Открыть&quot;
+      /&gt;
+    &lt;/div&gt;
+  ),
+})
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button, CaseCard } from 'voltcase-ui';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Page</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Page = () =&gt; (
+  &lt;div style={{ display: &#39;grid&#39;, gap: 24, maxWidth: 880 }}&gt;
+    &lt;div&gt;
+      &lt;p style={{ margin: 0, color: &#39;var(--vc-accent)&#39;, letterSpacing: &#39;0.14em&#39;, fontSize: 13, fontWeight: 700 }}&gt;
+        VOLTCASE UI
+      &lt;/p&gt;
+      &lt;h1 style={{ fontFamily: &#39;var(--vc-display)&#39;, letterSpacing: &#39;-0.04em&#39;, margin: &#39;8px 0&#39; }}&gt;
+        Компоненты для спина кейсов
+      &lt;/h1&gt;
+      &lt;p style={{ color: &#39;var(--vc-muted)&#39;, maxWidth: 620, lineHeight: 1.5 }}&gt;
+        Семь компонентов трёх типов: простые контролы, сложные блоки и составные карточки.
+        Тема и размер задаются классами &lt;code&gt;.vc-theme&lt;/code&gt; и атрибутом &lt;code&gt;data-density&lt;/code&gt;.
+      &lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div style={{ display: &#39;flex&#39;, gap: 12, flexWrap: &#39;wrap&#39; }}&gt;
+      &lt;Button&gt;Крутить&lt;/Button&gt;
+      &lt;Button variant=&quot;secondary&quot;&gt;Каталог&lt;/Button&gt;
+      &lt;Button variant=&quot;ghost&quot;&gt;Как это работает&lt;/Button&gt;
+    &lt;/div&gt;
+    &lt;CaseCard
+      title=&quot;Ионный контракт&quot;
+      subtitle=&quot;Учебный кейс с вымышленными предметами.&quot;
+      price=&quot;240 кредитов&quot;
+      rarity=&quot;rare&quot;
+      badge=&quot;Демо&quot;
+      actionLabel=&quot;Открыть&quot;
+    /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article></div>
+        </section>
+      </div>
+    
+    
+  </div>
+</main>
+</body>
+</html>  

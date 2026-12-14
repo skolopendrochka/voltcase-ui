@@ -1,0 +1,197 @@
+{
+  "components": {
+    "простые-switch": {
+      "id": "простые-switch",
+      "name": "Switch",
+      "path": "./src/components/Switch/Switch.stories.tsx",
+      "import": "import { Switch } from 'voltcase-ui';",
+      "stories": {
+        "простые-switch--playground": {
+          "id": "простые-switch--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => <Controlled\n  label=\"Светлая тема\"\n  checked={false}\n  disabled={false}\n  error=\"\"\n/>;",
+          "template": [
+            "const Playground = () => <Controlled",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Светлая тема\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "checked",
+              "text": "\n  checked={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n  disabled={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": "\n  error=\"\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "checked",
+                "disabled",
+                "error"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "простые-switch--on": {
+          "id": "простые-switch--on",
+          "name": "On",
+          "snippet": "const On = () => <Controlled\n  label=\"Подтверждаю, что это учебное демо\"\n  checked\n  disabled={false}\n  error=\"\"\n/>;",
+          "template": [
+            "const On = () => <Controlled",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Подтверждаю, что это учебное демо\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "checked",
+              "text": "\n  checked",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n  disabled={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": "\n  error=\"\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "checked",
+                "disabled",
+                "error"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "простые-switch--with-error": {
+          "id": "простые-switch--with-error",
+          "name": "With Error",
+          "snippet": "const WithError = () => <Controlled\n  label=\"Светлая тема\"\n  checked={false}\n  disabled={false}\n  error=\"Без подтверждения форму не отправить\"\n/>;",
+          "template": [
+            "const WithError = () => <Controlled",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Светлая тема\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "checked",
+              "text": "\n  checked={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n  disabled={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": "\n  error=\"Без подтверждения форму не отправить\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "checked",
+                "disabled",
+                "error"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "простые-switch--disabled": {
+          "id": "простые-switch--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <Switch label=\"Светлая тема\" checked disabled error=\"\" />\n);",
+          "template": [
+            "const Disabled = () => (\n  <Switch",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Светлая тема\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "checked",
+              "text": " checked",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": " error=\"\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "checked",
+                "disabled",
+                "error"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

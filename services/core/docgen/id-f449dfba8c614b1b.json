@@ -1,0 +1,185 @@
+{
+  "components": {
+    "простые-switch": {
+      "id": "простые-switch",
+      "path": "./src/components/Switch/Switch.stories.tsx",
+      "name": "Switch",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Switch",
+        "exportName": "Switch",
+        "filePath": "src/components/Switch/Switch.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Текст рядом с переключателем",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "checked": {
+            "name": "checked",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Включён ли переключатель",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(checked: boolean) => void"
+            },
+            "description": "Сообщает новое значение",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Текст ошибки под переключателем",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/Switch/Switch.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Текст рядом с переключателем",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "checked": {
+          "name": "checked",
+          "description": "Включён ли переключатель",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Сообщает новое значение",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(checked: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(checked: boolean) => void"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Текст ошибки под переключателем",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

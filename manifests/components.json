@@ -1,0 +1,89 @@
+{
+  "v": 1,
+  "components": {
+    "обзор-библиотека": {
+      "id": "обзор-библиотека",
+      "name": "Библиотека",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-a638cfee338add03.json#/components/обзор-библиотека"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-a638cfee338add03.json#/components/обзор-библиотека"
+      }
+    },
+    "сложные-accordion": {
+      "id": "сложные-accordion",
+      "name": "Accordion",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-654168eb4fe02910.json#/components/сложные-accordion"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-654168eb4fe02910.json#/components/сложные-accordion"
+      }
+    },
+    "простые-button": {
+      "id": "простые-button",
+      "name": "Button",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-1ad9f0ba3da82973.json#/components/простые-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-1ad9f0ba3da82973.json#/components/простые-button"
+      }
+    },
+    "составные-casecard": {
+      "id": "составные-casecard",
+      "name": "CaseCard",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-5b4d9617a371b432.json#/components/составные-casecard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-5b4d9617a371b432.json#/components/составные-casecard"
+      }
+    },
+    "сложные-casereel": {
+      "id": "сложные-casereel",
+      "name": "CaseReel",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-02775637b3dca30a.json#/components/сложные-casereel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-02775637b3dca30a.json#/components/сложные-casereel"
+      }
+    },
+    "простые-input": {
+      "id": "простые-input",
+      "name": "Input",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-c4590c3624c7cf19.json#/components/простые-input"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-c4590c3624c7cf19.json#/components/простые-input"
+      }
+    },
+    "составные-navmenu": {
+      "id": "составные-navmenu",
+      "name": "NavMenu",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-a093ca71fc63f20a.json#/components/составные-navmenu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-a093ca71fc63f20a.json#/components/составные-navmenu"
+      }
+    },
+    "простые-switch": {
+      "id": "простые-switch",
+      "name": "Switch",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-f449dfba8c614b1b.json#/components/простые-switch"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-f449dfba8c614b1b.json#/components/простые-switch"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}

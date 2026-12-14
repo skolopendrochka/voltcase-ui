@@ -1,0 +1,11 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{i as t,n,r}from"./iframe-CPEeLDDM.js";import{n as i,t as a}from"./CaseCard-DxNm2N3q.js";var o,s,c,l,u,d;function f(){return(f=e((()=>{n(),i(),o=t(),s=r.meta({title:`Составные/CaseCard`,component:a,args:{title:`Ионный контракт`,subtitle:`Ночной набор с синими и фиолетовыми предметами.`,price:`240 кредитов`,rarity:`rare`,badge:`Хит`,actionLabel:`Крутить`,highlighted:!1,actionDisabled:!1},argTypes:{rarity:{control:`select`,options:[`common`,`uncommon`,`rare`,`epic`,`legendary`]}},parameters:{docs:{description:{component:`Карточка кейса: иллюстрация, редкость, цена и кнопка действия.`}}}}),c=s.story(),l=s.story({render:()=>(0,o.jsxs)(`div`,{style:{display:`grid`,gridTemplateColumns:`repeat(auto-fit, minmax(240px, 1fr))`,gap:16},children:[(0,o.jsx)(a,{title:`Серый запас`,price:`80 кредитов`,rarity:`common`,actionLabel:`Открыть`}),(0,o.jsx)(a,{title:`Полярный архив`,price:`480 кредитов`,rarity:`epic`,badge:`Новый`,actionLabel:`Открыть`}),(0,o.jsx)(a,{title:`Золотой протокол`,price:`960 кредитов`,rarity:`legendary`,highlighted:!0,actionLabel:`Открыть`})]})}),u=s.story({args:{actionLabel:``,badge:``}}),d=[`Playground`,`Rarities`,`WithoutAction`],c.input.parameters={...c.input.parameters,docs:{...c.input.parameters?.docs,source:{originalSource:`meta.story()`,...c.input.parameters?.docs?.source}}},l.input.parameters={...l.input.parameters,docs:{...l.input.parameters?.docs,source:{originalSource:`meta.story({
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 16 }}>
+      <CaseCard title="Серый запас" price="80 кредитов" rarity="common" actionLabel="Открыть" />
+      <CaseCard title="Полярный архив" price="480 кредитов" rarity="epic" badge="Новый" actionLabel="Открыть" />
+      <CaseCard title="Золотой протокол" price="960 кредитов" rarity="legendary" highlighted actionLabel="Открыть" />
+    </div>
+  ),
+})`,...l.input.parameters?.docs?.source}}},u.input.parameters={...u.input.parameters,docs:{...u.input.parameters?.docs,source:{originalSource:`meta.story({
+  args: { actionLabel: '', badge: '' },
+})`,...u.input.parameters?.docs?.source}}}})))()}f();export{c as Playground,l as Rarities,u as WithoutAction,d as __namedExportsOrder};

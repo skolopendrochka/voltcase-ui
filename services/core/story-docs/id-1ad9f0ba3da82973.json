@@ -1,0 +1,137 @@
+{
+  "components": {
+    "простые-button": {
+      "id": "простые-button",
+      "name": "Button",
+      "path": "./src/components/Button/Button.stories.tsx",
+      "import": "import { Button } from 'voltcase-ui';",
+      "stories": {
+        "простые-button--playground": {
+          "id": "простые-button--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => (\n  <Button variant=\"primary\" size=\"md\" disabled={false} fullWidth={false}>\n    Крутить кейс\n  </Button>\n);",
+          "template": [
+            "const Playground = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "size",
+                "disabled",
+                "fullWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Крутить кейс",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "простые-button--variants": {
+          "id": "простые-button--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n  <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>\n    <Button variant=\"primary\">Основная</Button>\n    <Button variant=\"secondary\">Вторичная</Button>\n    <Button variant=\"ghost\">Прозрачная</Button>\n    <Button variant=\"danger\">Опасная</Button>\n  </div>\n);",
+          "template": [
+            "const Variants = () => (\n  <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>\n    <Button variant=\"primary\">Основная</Button>\n    <Button variant=\"secondary\">Вторичная</Button>\n    <Button variant=\"ghost\">Прозрачная</Button>\n    <Button variant=\"danger\">Опасная</Button>\n  </div>\n);"
+          ]
+        },
+        "простые-button--sizes": {
+          "id": "простые-button--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n  <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>\n    <Button size=\"sm\">Малая</Button>\n    <Button size=\"md\">Средняя</Button>\n    <Button size=\"lg\">Крупная</Button>\n  </div>\n);",
+          "template": [
+            "const Sizes = () => (\n  <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>\n    <Button size=\"sm\">Малая</Button>\n    <Button size=\"md\">Средняя</Button>\n    <Button size=\"lg\">Крупная</Button>\n  </div>\n);"
+          ]
+        },
+        "простые-button--disabled": {
+          "id": "простые-button--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <Button variant=\"primary\" size=\"md\" disabled fullWidth={false}>\n    Недоступно\n  </Button>\n);",
+          "template": [
+            "const Disabled = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "size",
+                "disabled",
+                "fullWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Недоступно",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

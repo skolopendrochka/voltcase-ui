@@ -1,0 +1,14 @@
+{
+  "components": {
+    "обзор-библиотека": {
+      "id": "обзор-библиотека",
+      "path": "./src/Welcome.stories.tsx",
+      "name": "Библиотека",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\n\n./src/Welcome.stories.tsx:\nimport preview from '../.storybook/preview'\r\nimport { Button } from './components/Button/Button'\r\nimport { CaseCard } from './components/CaseCard/CaseCard'\r\n\r\nconst meta = preview.meta({\r\n  title: 'Обзор/Библиотека',\r\n  parameters: {\r\n    docs: {\r\n      description: {\r\n        component:\r\n          'VOLTCASE UI — учебный набор компонентов для лендинга открытия кейсов. В панели инструментов переключаются цветовая схема и плотность.',\r\n      },\r\n    },\r\n  },\r\n})\r\n\r\nexport const Page = meta.story({\r\n  render: () => (\r\n    <div style={{ display: 'grid', gap: 24, maxWidth: 880 }}>\r\n      <div>\r\n        <p style={{ margin: 0, color: 'var(--vc-accent)', letterSpacing: '0.14em', fontSize: 13, fontWeight: 700 }}>\r\n          VOLTCASE UI\r\n        </p>\r\n        <h1 style={{ fontFamily: 'var(--vc-display)', letterSpacing: '-0.04em', margin: '8px 0' }}>\r\n          Компоненты для спина кейсов\r\n        </h1>\r\n        <p style={{ color: 'var(--vc-muted)', maxWidth: 620, lineHeight: 1.5 }}>\r\n          Семь компонентов трёх типов: простые контролы, сложные блоки и составные карточки.\r\n          Тема и размер задаются классами <code>.vc-theme</code> и атрибутом <code>data-density</code>.\r\n        </p>\r\n      </div>\r\n      <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>\r\n        <Button>Крутить</Button>\r\n        <Button variant=\"secondary\">Каталог</Button>\r\n        <Button variant=\"ghost\">Как это работает</Button>\r\n      </div>\r\n      <CaseCard\r\n        title=\"Ионный контракт\"\r\n        subtitle=\"Учебный кейс с вымышленными предметами.\"\r\n        price=\"240 кредитов\"\r\n        rarity=\"rare\"\r\n        badge=\"Демо\"\r\n        actionLabel=\"Открыть\"\r\n      />\r\n    </div>\r\n  ),\r\n})\r\n"
+      }
+    }
+  }
+}

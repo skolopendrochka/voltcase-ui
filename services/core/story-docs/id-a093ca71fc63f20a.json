@@ -1,0 +1,131 @@
+{
+  "components": {
+    "составные-navmenu": {
+      "id": "составные-navmenu",
+      "name": "NavMenu",
+      "path": "./src/components/NavMenu/NavMenu.stories.tsx",
+      "import": "import { NavMenu } from 'voltcase-ui';",
+      "stories": {
+        "составные-navmenu--playground": {
+          "id": "составные-navmenu--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => (\n  <NavMenu\n    brand=\"VOLTCASE\"\n    items={[\n      { label: 'Крутить', href: '#spin', active: true },\n      { label: 'Кейсы', href: '#cases' },\n      { label: 'Вопросы', href: '#faq' },\n      { label: 'Доступ', href: '#access' },\n    ]}\n    actionLabel=\"Демо-доступ\"\n  />\n);",
+          "template": [
+            "const Playground = () => (\n  <NavMenu",
+            {
+              "kind": "attr",
+              "arg": "brand",
+              "text": "\n    brand=\"VOLTCASE\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { label: 'Крутить', href: '#spin', active: true },\n      { label: 'Кейсы', href: '#cases' },\n      { label: 'Вопросы', href: '#faq' },\n      { label: 'Доступ', href: '#access' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actionLabel",
+              "text": "\n    actionLabel=\"Демо-доступ\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "brand",
+                "items",
+                "actionLabel"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "составные-navmenu--without-action": {
+          "id": "составные-navmenu--without-action",
+          "name": "Without Action",
+          "snippet": "const WithoutAction = () => (\n  <NavMenu\n    brand=\"VOLTCASE\"\n    items={[\n      { label: 'Крутить', href: '#spin', active: true },\n      { label: 'Кейсы', href: '#cases' },\n      { label: 'Вопросы', href: '#faq' },\n      { label: 'Доступ', href: '#access' },\n    ]}\n    actionLabel=\"\"\n  />\n);",
+          "template": [
+            "const WithoutAction = () => (\n  <NavMenu",
+            {
+              "kind": "attr",
+              "arg": "brand",
+              "text": "\n    brand=\"VOLTCASE\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { label: 'Крутить', href: '#spin', active: true },\n      { label: 'Кейсы', href: '#cases' },\n      { label: 'Вопросы', href: '#faq' },\n      { label: 'Доступ', href: '#access' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actionLabel",
+              "text": "\n    actionLabel=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "brand",
+                "items",
+                "actionLabel"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "составные-navmenu--another-active": {
+          "id": "составные-navmenu--another-active",
+          "name": "Another Active",
+          "snippet": "const AnotherActive = () => (\n  <NavMenu\n    brand=\"VOLTCASE\"\n    items={items.map((item) => ({ ...item, active: item.href === '#cases' }))}\n    actionLabel=\"Демо-доступ\"\n  />\n);",
+          "template": [
+            "const AnotherActive = () => (\n  <NavMenu",
+            {
+              "kind": "attr",
+              "arg": "brand",
+              "text": "\n    brand=\"VOLTCASE\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={items.map((item) => ({ ...item, active: item.href === '#cases' }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actionLabel",
+              "text": "\n    actionLabel=\"Демо-доступ\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "brand",
+                "items",
+                "actionLabel"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `items` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

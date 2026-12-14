@@ -1,0 +1,105 @@
+{
+  "components": {
+    "сложные-casereel": {
+      "id": "сложные-casereel",
+      "name": "CaseReel",
+      "path": "./src/components/CaseReel/CaseReel.stories.tsx",
+      "import": "import { Button, CaseReel } from 'voltcase-ui';",
+      "stories": {
+        "сложные-casereel--playground": {
+          "id": "сложные-casereel--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => <ReelDemo\n  items={[\n    { id: 'dust', title: 'Пыльный контур', rarity: 'common' as const },\n    { id: 'pulse', title: 'Синий импульс', rarity: 'uncommon' as const },\n    { id: 'scar', title: 'Фиолетовый шрам', rarity: 'rare' as const },\n    { id: 'neon', title: 'Розовый неон', rarity: 'epic' as const },\n    { id: 'spark', title: 'Золотая искра', rarity: 'legendary' as const },\n    { id: 'ash', title: 'Серый протокол', rarity: 'common' as const },\n    { id: 'tide', title: 'Бирюзовый след', rarity: 'uncommon' as const },\n    { id: 'flare', title: 'Алый контур', rarity: 'epic' as const },\n  ]}\n  duration={4800}\n  spinKey={0}\n  winnerIndex={2}\n/>;",
+          "template": [
+            "const Playground = () => <ReelDemo",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n  items={[\n    { id: 'dust', title: 'Пыльный контур', rarity: 'common' as const },\n    { id: 'pulse', title: 'Синий импульс', rarity: 'uncommon' as const },\n    { id: 'scar', title: 'Фиолетовый шрам', rarity: 'rare' as const },\n    { id: 'neon', title: 'Розовый неон', rarity: 'epic' as const },\n    { id: 'spark', title: 'Золотая искра', rarity: 'legendary' as const },\n    { id: 'ash', title: 'Серый протокол', rarity: 'common' as const },\n    { id: 'tide', title: 'Бирюзовый след', rarity: 'uncommon' as const },\n    { id: 'flare', title: 'Алый контур', rarity: 'epic' as const },\n  ]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "duration",
+              "text": "\n  duration={4800}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "spinKey",
+              "text": "\n  spinKey={0}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "winnerIndex",
+              "text": "\n  winnerIndex={2}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "duration",
+                "spinKey",
+                "winnerIndex"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "сложные-casereel--fast": {
+          "id": "сложные-casereel--fast",
+          "name": "Fast",
+          "snippet": "const Fast = () => <ReelDemo\n  items={[\n    { id: 'dust', title: 'Пыльный контур', rarity: 'common' as const },\n    { id: 'pulse', title: 'Синий импульс', rarity: 'uncommon' as const },\n    { id: 'scar', title: 'Фиолетовый шрам', rarity: 'rare' as const },\n    { id: 'neon', title: 'Розовый неон', rarity: 'epic' as const },\n    { id: 'spark', title: 'Золотая искра', rarity: 'legendary' as const },\n    { id: 'ash', title: 'Серый протокол', rarity: 'common' as const },\n    { id: 'tide', title: 'Бирюзовый след', rarity: 'uncommon' as const },\n    { id: 'flare', title: 'Алый контур', rarity: 'epic' as const },\n  ]}\n  duration={1800}\n  spinKey={0}\n  winnerIndex={2}\n/>;",
+          "template": [
+            "const Fast = () => <ReelDemo",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n  items={[\n    { id: 'dust', title: 'Пыльный контур', rarity: 'common' as const },\n    { id: 'pulse', title: 'Синий импульс', rarity: 'uncommon' as const },\n    { id: 'scar', title: 'Фиолетовый шрам', rarity: 'rare' as const },\n    { id: 'neon', title: 'Розовый неон', rarity: 'epic' as const },\n    { id: 'spark', title: 'Золотая искра', rarity: 'legendary' as const },\n    { id: 'ash', title: 'Серый протокол', rarity: 'common' as const },\n    { id: 'tide', title: 'Бирюзовый след', rarity: 'uncommon' as const },\n    { id: 'flare', title: 'Алый контур', rarity: 'epic' as const },\n  ]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "duration",
+              "text": "\n  duration={1800}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "spinKey",
+              "text": "\n  spinKey={0}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "winnerIndex",
+              "text": "\n  winnerIndex={2}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "duration",
+                "spinKey",
+                "winnerIndex"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

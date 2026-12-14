@@ -1,0 +1,203 @@
+{
+  "components": {
+    "сложные-casereel": {
+      "id": "сложные-casereel",
+      "path": "./src/components/CaseReel/CaseReel.stories.tsx",
+      "name": "CaseReel",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CaseReel",
+        "exportName": "CaseReel",
+        "filePath": "src/components/CaseReel/CaseReel.tsx",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "ReelItem[]",
+              "element": {
+                "name": "ReelItem"
+              }
+            },
+            "description": "Предметы, которые едут по ленте",
+            "defaultValue": null,
+            "parent": {
+              "name": "CaseReelProps",
+              "fileName": "src/components/CaseReel/CaseReel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaseReelProps",
+                "fileName": "src/components/CaseReel/CaseReel.tsx"
+              }
+            ]
+          },
+          "spinKey": {
+            "name": "spinKey",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Увеличьте значение, чтобы запустить прокрутку",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "CaseReelProps",
+              "fileName": "src/components/CaseReel/CaseReel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaseReelProps",
+                "fileName": "src/components/CaseReel/CaseReel.tsx"
+              }
+            ]
+          },
+          "winnerIndex": {
+            "name": "winnerIndex",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Индекс предмета, на котором остановится лента",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "CaseReelProps",
+              "fileName": "src/components/CaseReel/CaseReel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaseReelProps",
+                "fileName": "src/components/CaseReel/CaseReel.tsx"
+              }
+            ]
+          },
+          "duration": {
+            "name": "duration",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Длительность анимации в миллисекундах",
+            "defaultValue": {
+              "value": "4800"
+            },
+            "parent": {
+              "name": "CaseReelProps",
+              "fileName": "src/components/CaseReel/CaseReel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaseReelProps",
+                "fileName": "src/components/CaseReel/CaseReel.tsx"
+              }
+            ]
+          },
+          "onRest": {
+            "name": "onRest",
+            "required": false,
+            "type": {
+              "name": "(item: ReelItem) => void"
+            },
+            "description": "Вызывается, когда лента остановилась",
+            "defaultValue": null,
+            "parent": {
+              "name": "CaseReelProps",
+              "fileName": "src/components/CaseReel/CaseReel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaseReelProps",
+                "fileName": "src/components/CaseReel/CaseReel.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "Предметы, которые едут по ленте",
+          "type": {
+            "required": true,
+            "raw": "ReelItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ReelItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ReelItem[]"
+            }
+          }
+        },
+        "spinKey": {
+          "name": "spinKey",
+          "description": "Увеличьте значение, чтобы запустить прокрутку",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "winnerIndex": {
+          "name": "winnerIndex",
+          "description": "Индекс предмета, на котором остановится лента",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "duration": {
+          "name": "duration",
+          "description": "Длительность анимации в миллисекундах",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "4800"
+            }
+          }
+        },
+        "onRest": {
+          "name": "onRest",
+          "description": "Вызывается, когда лента остановилась",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(item: ReelItem) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: ReelItem) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

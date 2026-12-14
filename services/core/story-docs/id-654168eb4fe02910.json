@@ -1,0 +1,130 @@
+{
+  "components": {
+    "сложные-accordion": {
+      "id": "сложные-accordion",
+      "name": "Accordion",
+      "path": "./src/components/Accordion/Accordion.stories.tsx",
+      "import": "import { Accordion } from 'voltcase-ui';",
+      "stories": {
+        "сложные-accordion--playground": {
+          "id": "сложные-accordion--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => (\n  <Accordion\n    items={[\n      {\n        id: 'real',\n        title: 'Это настоящие предметы?',\n        content: 'Нет. Лента и карточки показывают вымышленный дроп. Steam, оплата и инвентарь не подключены.',\n      },\n      {\n        id: 'spin',\n        title: 'Как останавливается лента?',\n        content: 'Компонент получает индекс победителя и доезжает до него. В демо индекс выбирается случайно.',\n      },\n      {\n        id: 'theme',\n        title: 'Можно сменить цвета?',\n        content: 'Да. Тёмная и светлая схемы и плотность контролов переключаются в панели Storybook.',\n      },\n    ]}\n    allowMultiple={false}\n    defaultOpenIds={['real']}\n  />\n);",
+          "template": [
+            "const Playground = () => (\n  <Accordion",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      {\n        id: 'real',\n        title: 'Это настоящие предметы?',\n        content: 'Нет. Лента и карточки показывают вымышленный дроп. Steam, оплата и инвентарь не подключены.',\n      },\n      {\n        id: 'spin',\n        title: 'Как останавливается лента?',\n        content: 'Компонент получает индекс победителя и доезжает до него. В демо индекс выбирается случайно.',\n      },\n      {\n        id: 'theme',\n        title: 'Можно сменить цвета?',\n        content: 'Да. Тёмная и светлая схемы и плотность контролов переключаются в панели Storybook.',\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "allowMultiple",
+              "text": "\n    allowMultiple={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultOpenIds",
+              "text": "\n    defaultOpenIds={['real']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "allowMultiple",
+                "defaultOpenIds"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "сложные-accordion--multiple": {
+          "id": "сложные-accordion--multiple",
+          "name": "Multiple",
+          "snippet": "const Multiple = () => (\n  <Accordion\n    items={[\n      {\n        id: 'real',\n        title: 'Это настоящие предметы?',\n        content: 'Нет. Лента и карточки показывают вымышленный дроп. Steam, оплата и инвентарь не подключены.',\n      },\n      {\n        id: 'spin',\n        title: 'Как останавливается лента?',\n        content: 'Компонент получает индекс победителя и доезжает до него. В демо индекс выбирается случайно.',\n      },\n      {\n        id: 'theme',\n        title: 'Можно сменить цвета?',\n        content: 'Да. Тёмная и светлая схемы и плотность контролов переключаются в панели Storybook.',\n      },\n    ]}\n    allowMultiple\n    defaultOpenIds={['real', 'spin']}\n  />\n);",
+          "template": [
+            "const Multiple = () => (\n  <Accordion",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      {\n        id: 'real',\n        title: 'Это настоящие предметы?',\n        content: 'Нет. Лента и карточки показывают вымышленный дроп. Steam, оплата и инвентарь не подключены.',\n      },\n      {\n        id: 'spin',\n        title: 'Как останавливается лента?',\n        content: 'Компонент получает индекс победителя и доезжает до него. В демо индекс выбирается случайно.',\n      },\n      {\n        id: 'theme',\n        title: 'Можно сменить цвета?',\n        content: 'Да. Тёмная и светлая схемы и плотность контролов переключаются в панели Storybook.',\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "allowMultiple",
+              "text": "\n    allowMultiple",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultOpenIds",
+              "text": "\n    defaultOpenIds={['real', 'spin']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "allowMultiple",
+                "defaultOpenIds"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "сложные-accordion--closed": {
+          "id": "сложные-accordion--closed",
+          "name": "Closed",
+          "snippet": "const Closed = () => (\n  <Accordion\n    items={[\n      {\n        id: 'real',\n        title: 'Это настоящие предметы?',\n        content: 'Нет. Лента и карточки показывают вымышленный дроп. Steam, оплата и инвентарь не подключены.',\n      },\n      {\n        id: 'spin',\n        title: 'Как останавливается лента?',\n        content: 'Компонент получает индекс победителя и доезжает до него. В демо индекс выбирается случайно.',\n      },\n      {\n        id: 'theme',\n        title: 'Можно сменить цвета?',\n        content: 'Да. Тёмная и светлая схемы и плотность контролов переключаются в панели Storybook.',\n      },\n    ]}\n    allowMultiple={false}\n    defaultOpenIds={[]}\n  />\n);",
+          "template": [
+            "const Closed = () => (\n  <Accordion",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      {\n        id: 'real',\n        title: 'Это настоящие предметы?',\n        content: 'Нет. Лента и карточки показывают вымышленный дроп. Steam, оплата и инвентарь не подключены.',\n      },\n      {\n        id: 'spin',\n        title: 'Как останавливается лента?',\n        content: 'Компонент получает индекс победителя и доезжает до него. В демо индекс выбирается случайно.',\n      },\n      {\n        id: 'theme',\n        title: 'Можно сменить цвета?',\n        content: 'Да. Тёмная и светлая схемы и плотность контролов переключаются в панели Storybook.',\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "allowMultiple",
+              "text": "\n    allowMultiple={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultOpenIds",
+              "text": "\n    defaultOpenIds={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "allowMultiple",
+                "defaultOpenIds"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

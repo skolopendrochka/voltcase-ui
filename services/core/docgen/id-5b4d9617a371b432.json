@@ -1,0 +1,349 @@
+{
+  "components": {
+    "составные-casecard": {
+      "id": "составные-casecard",
+      "path": "./src/components/CaseCard/CaseCard.stories.tsx",
+      "name": "CaseCard",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CaseCard",
+        "exportName": "CaseCard",
+        "filePath": "src/components/CaseCard/CaseCard.tsx",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Название кейса",
+            "defaultValue": null,
+            "parent": {
+              "name": "CaseCardProps",
+              "fileName": "src/components/CaseCard/CaseCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaseCardProps",
+                "fileName": "src/components/CaseCard/CaseCard.tsx"
+              }
+            ]
+          },
+          "subtitle": {
+            "name": "subtitle",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Короткое описание",
+            "defaultValue": null,
+            "parent": {
+              "name": "CaseCardProps",
+              "fileName": "src/components/CaseCard/CaseCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaseCardProps",
+                "fileName": "src/components/CaseCard/CaseCard.tsx"
+              }
+            ]
+          },
+          "price": {
+            "name": "price",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Цена или стоимость в демо-кредитах",
+            "defaultValue": null,
+            "parent": {
+              "name": "CaseCardProps",
+              "fileName": "src/components/CaseCard/CaseCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaseCardProps",
+                "fileName": "src/components/CaseCard/CaseCard.tsx"
+              }
+            ]
+          },
+          "rarity": {
+            "name": "rarity",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"common\" | \"uncommon\" | \"rare\" | \"epic\" | \"legendary\"",
+              "value": [
+                {
+                  "value": "\"common\""
+                },
+                {
+                  "value": "\"uncommon\""
+                },
+                {
+                  "value": "\"rare\""
+                },
+                {
+                  "value": "\"epic\""
+                },
+                {
+                  "value": "\"legendary\""
+                }
+              ]
+            },
+            "description": "Редкость, от неё зависит цвет карточки",
+            "defaultValue": {
+              "value": "'rare'"
+            },
+            "parent": {
+              "name": "CaseCardProps",
+              "fileName": "src/components/CaseCard/CaseCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaseCardProps",
+                "fileName": "src/components/CaseCard/CaseCard.tsx"
+              }
+            ]
+          },
+          "badge": {
+            "name": "badge",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Маленькая плашка в углу",
+            "defaultValue": null,
+            "parent": {
+              "name": "CaseCardProps",
+              "fileName": "src/components/CaseCard/CaseCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaseCardProps",
+                "fileName": "src/components/CaseCard/CaseCard.tsx"
+              }
+            ]
+          },
+          "actionLabel": {
+            "name": "actionLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Текст кнопки. Если не передан, кнопка скрыта",
+            "defaultValue": null,
+            "parent": {
+              "name": "CaseCardProps",
+              "fileName": "src/components/CaseCard/CaseCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaseCardProps",
+                "fileName": "src/components/CaseCard/CaseCard.tsx"
+              }
+            ]
+          },
+          "onAction": {
+            "name": "onAction",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Нажатие на кнопку карточки",
+            "defaultValue": null,
+            "parent": {
+              "name": "CaseCardProps",
+              "fileName": "src/components/CaseCard/CaseCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaseCardProps",
+                "fileName": "src/components/CaseCard/CaseCard.tsx"
+              }
+            ]
+          },
+          "actionDisabled": {
+            "name": "actionDisabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Заблокировать кнопку",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CaseCardProps",
+              "fileName": "src/components/CaseCard/CaseCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaseCardProps",
+                "fileName": "src/components/CaseCard/CaseCard.tsx"
+              }
+            ]
+          },
+          "highlighted": {
+            "name": "highlighted",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Выделить карточку как выбранную",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CaseCardProps",
+              "fileName": "src/components/CaseCard/CaseCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaseCardProps",
+                "fileName": "src/components/CaseCard/CaseCard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "Название кейса",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "subtitle": {
+          "name": "subtitle",
+          "description": "Короткое описание",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "price": {
+          "name": "price",
+          "description": "Цена или стоимость в демо-кредитах",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "rarity": {
+          "name": "rarity",
+          "description": "Редкость, от неё зависит цвет карточки",
+          "type": {
+            "required": false,
+            "raw": "\"common\" | \"uncommon\" | \"rare\" | \"epic\" | \"legendary\"",
+            "name": "enum",
+            "value": [
+              "common",
+              "uncommon",
+              "rare",
+              "epic",
+              "legendary"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"common\" | \"uncommon\" | \"rare\" | \"epic\" | \"legendary\""
+            },
+            "defaultValue": {
+              "summary": "'rare'"
+            }
+          }
+        },
+        "badge": {
+          "name": "badge",
+          "description": "Маленькая плашка в углу",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "actionLabel": {
+          "name": "actionLabel",
+          "description": "Текст кнопки. Если не передан, кнопка скрыта",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onAction": {
+          "name": "onAction",
+          "description": "Нажатие на кнопку карточки",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "actionDisabled": {
+          "name": "actionDisabled",
+          "description": "Заблокировать кнопку",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "highlighted": {
+          "name": "highlighted",
+          "description": "Выделить карточку как выбранную",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "обзор-библиотека": {
+      "id": "обзор-библиотека",
+      "name": "Библиотека",
+      "path": "./src/Welcome.stories.tsx",
+      "import": "import { Button, CaseCard } from 'voltcase-ui';",
+      "stories": {
+        "обзор-библиотека--page": {
+          "id": "обзор-библиотека--page",
+          "name": "Page",
+          "snippet": "const Page = () => (\n  <div style={{ display: 'grid', gap: 24, maxWidth: 880 }}>\n    <div>\n      <p style={{ margin: 0, color: 'var(--vc-accent)', letterSpacing: '0.14em', fontSize: 13, fontWeight: 700 }}>\n        VOLTCASE UI\n      </p>\n      <h1 style={{ fontFamily: 'var(--vc-display)', letterSpacing: '-0.04em', margin: '8px 0' }}>\n        Компоненты для спина кейсов\n      </h1>\n      <p style={{ color: 'var(--vc-muted)', maxWidth: 620, lineHeight: 1.5 }}>\n        Семь компонентов трёх типов: простые контролы, сложные блоки и составные карточки.\n        Тема и размер задаются классами <code>.vc-theme</code> и атрибутом <code>data-density</code>.\n      </p>\n    </div>\n    <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>\n      <Button>Крутить</Button>\n      <Button variant=\"secondary\">Каталог</Button>\n      <Button variant=\"ghost\">Как это работает</Button>\n    </div>\n    <CaseCard\n      title=\"Ионный контракт\"\n      subtitle=\"Учебный кейс с вымышленными предметами.\"\n      price=\"240 кредитов\"\n      rarity=\"rare\"\n      badge=\"Демо\"\n      actionLabel=\"Открыть\"\n    />\n  </div>\n);",
+          "template": [
+            "const Page = () => (\n  <div style={{ display: 'grid', gap: 24, maxWidth: 880 }}>\n    <div>\n      <p style={{ margin: 0, color: 'var(--vc-accent)', letterSpacing: '0.14em', fontSize: 13, fontWeight: 700 }}>\n        VOLTCASE UI\n      </p>\n      <h1 style={{ fontFamily: 'var(--vc-display)', letterSpacing: '-0.04em', margin: '8px 0' }}>\n        Компоненты для спина кейсов\n      </h1>\n      <p style={{ color: 'var(--vc-muted)', maxWidth: 620, lineHeight: 1.5 }}>\n        Семь компонентов трёх типов: простые контролы, сложные блоки и составные карточки.\n        Тема и размер задаются классами <code>.vc-theme</code> и атрибутом <code>data-density</code>.\n      </p>\n    </div>\n    <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>\n      <Button>Крутить</Button>\n      <Button variant=\"secondary\">Каталог</Button>\n      <Button variant=\"ghost\">Как это работает</Button>\n    </div>\n    <CaseCard\n      title=\"Ионный контракт\"\n      subtitle=\"Учебный кейс с вымышленными предметами.\"\n      price=\"240 кредитов\"\n      rarity=\"rare\"\n      badge=\"Демо\"\n      actionLabel=\"Открыть\"\n    />\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

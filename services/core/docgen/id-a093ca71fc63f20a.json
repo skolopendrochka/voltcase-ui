@@ -1,0 +1,193 @@
+{
+  "components": {
+    "составные-navmenu": {
+      "id": "составные-navmenu",
+      "path": "./src/components/NavMenu/NavMenu.stories.tsx",
+      "name": "NavMenu",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "NavMenu",
+        "exportName": "NavMenu",
+        "filePath": "src/components/NavMenu/NavMenu.tsx",
+        "props": {
+          "brand": {
+            "name": "brand",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Название бренда",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavMenuProps",
+              "fileName": "src/components/NavMenu/NavMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavMenuProps",
+                "fileName": "src/components/NavMenu/NavMenu.tsx"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "NavItem[]",
+              "element": {
+                "name": "NavItem"
+              }
+            },
+            "description": "Ссылки меню",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavMenuProps",
+              "fileName": "src/components/NavMenu/NavMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavMenuProps",
+                "fileName": "src/components/NavMenu/NavMenu.tsx"
+              }
+            ]
+          },
+          "homeHref": {
+            "name": "homeHref",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Куда ведёт клик по бренду",
+            "defaultValue": {
+              "value": "'#top'"
+            },
+            "parent": {
+              "name": "NavMenuProps",
+              "fileName": "src/components/NavMenu/NavMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavMenuProps",
+                "fileName": "src/components/NavMenu/NavMenu.tsx"
+              }
+            ]
+          },
+          "actionLabel": {
+            "name": "actionLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Текст кнопки справа",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavMenuProps",
+              "fileName": "src/components/NavMenu/NavMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavMenuProps",
+                "fileName": "src/components/NavMenu/NavMenu.tsx"
+              }
+            ]
+          },
+          "onAction": {
+            "name": "onAction",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Нажатие на кнопку справа",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavMenuProps",
+              "fileName": "src/components/NavMenu/NavMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavMenuProps",
+                "fileName": "src/components/NavMenu/NavMenu.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "brand": {
+          "name": "brand",
+          "description": "Название бренда",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "Ссылки меню",
+          "type": {
+            "required": true,
+            "raw": "NavItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "NavItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "NavItem[]"
+            }
+          }
+        },
+        "homeHref": {
+          "name": "homeHref",
+          "description": "Куда ведёт клик по бренду",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'#top'"
+            }
+          }
+        },
+        "actionLabel": {
+          "name": "actionLabel",
+          "description": "Текст кнопки справа",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onAction": {
+          "name": "onAction",
+          "description": "Нажатие на кнопку справа",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

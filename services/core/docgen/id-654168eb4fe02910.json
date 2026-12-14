@@ -1,0 +1,140 @@
+{
+  "components": {
+    "сложные-accordion": {
+      "id": "сложные-accordion",
+      "path": "./src/components/Accordion/Accordion.stories.tsx",
+      "name": "Accordion",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Accordion",
+        "exportName": "Accordion",
+        "filePath": "src/components/Accordion/Accordion.tsx",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "AccordionItem[]",
+              "element": {
+                "name": "AccordionItem"
+              }
+            },
+            "description": "Пункты списка",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/Accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/Accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "allowMultiple": {
+            "name": "allowMultiple",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Можно открыть несколько пунктов сразу",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/Accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/Accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "defaultOpenIds": {
+            "name": "defaultOpenIds",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Какие пункты открыты при первом рендере",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/Accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/Accordion/Accordion.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "Пункты списка",
+          "type": {
+            "required": true,
+            "raw": "AccordionItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "AccordionItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "AccordionItem[]"
+            }
+          }
+        },
+        "allowMultiple": {
+          "name": "allowMultiple",
+          "description": "Можно открыть несколько пунктов сразу",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "defaultOpenIds": {
+          "name": "defaultOpenIds",
+          "description": "Какие пункты открыты при первом рендере",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}
