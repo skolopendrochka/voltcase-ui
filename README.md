@@ -52,7 +52,7 @@ import 'voltcase-ui/style.css'
 ## Ссылки
 
 - Репозиторий: https://github.com/skolopendrochka/voltcase-ui
-- Storybook: https://skolopendrochka.github.io/voltcase-ui/
-- Лендинг: https://skolopendrochka.github.io/voltcase-landing/
+- Storybook: https://voltcase-ui.vercel.app/
+- Лендинг: https://voltcase-landing.vercel.app/
 
-Storybook собирается командой из `vercel.json`: `npm run build-storybook`, результат в `storybook-static`. Сейчас документация опубликована на GitHub Pages. Тот же репозиторий можно подключить к Vercel без изменений в `vercel.json`.
+Storybook собирается командой из `vercel.json`: `npm run build-storybook`, результат в `storybook-static`.
